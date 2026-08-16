@@ -10,10 +10,9 @@ const stats = [
 ];
 
 const roles = [
-  "Full Stack Developer",
-  "Frontend Engineer",
-  "Problem Solver",
-  "UI/UX Enthusiast",
+  "Ship Fast.",
+  "Look Stunning.",
+  "Scale Globally.",
 ];
 
 export default function Hero() {
@@ -58,10 +57,15 @@ export default function Hero() {
               Sourav
             </span>
             <br />
-            <span className="text-zinc-300">I write code that</span>
+            <span className="mt-2 inline-block text-2xl font-medium text-zinc-400 md:text-3xl xl:text-4xl">
+              I craft digital experiences that
+            </span>
             <br />
-            <span className="font-mono text-3xl text-emerald-400 md:text-5xl">
-              <TypingEffect texts={roles} />
+            <span className="mt-1 inline-block font-mono text-3xl font-semibold md:text-5xl xl:text-6xl">
+              <TypingEffect
+                texts={roles}
+                className="bg-gradient-to-r from-emerald-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent glow-text-emerald"
+              />
             </span>
           </motion.h1>
 
@@ -72,10 +76,10 @@ export default function Hero() {
             transition={{ delay: 0.3, duration: 0.8 }}
             className="mt-8 max-w-xl text-lg leading-8 text-zinc-400"
           >
-            Computer Science Engineering student at{" "}
-            <span className="text-zinc-200">NIT Srinagar</span>, crafting
-            scalable web applications with clean architecture, modern UI, and
-            pixel-perfect attention to detail.
+            Full-stack developer &amp; CSE student at{" "}
+            <span className="font-medium text-zinc-200">NIT Srinagar</span>.
+            I build intelligent, production-ready web apps — from AI wellness
+            trackers to exam prep tools — with clean code and an eye for detail.
           </motion.p>
 
           {/* CTAs */}

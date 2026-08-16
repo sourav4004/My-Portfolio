@@ -37,7 +37,13 @@ export default function ProjectModal({ project, onClose }) {
               </button>
             </div>
 
-            <div className="h-56 w-full bg-gradient-to-br from-emerald-600/20 via-[#0e0e16] to-violet-600/15" />
+            <div className="h-56 w-full overflow-hidden">
+              <img
+                src={project.poster}
+                alt={`${project.title} preview`}
+                className="h-full w-full object-cover"
+              />
+            </div>
 
             <div className="p-8">
               <div className="flex items-start justify-between gap-4">

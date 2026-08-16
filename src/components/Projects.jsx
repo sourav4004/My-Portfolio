@@ -5,36 +5,44 @@ import ProjectModal from "./ProjectModal";
 
 const projects = [
   {
-    title: "3D Portfolio Experience",
-    filename: "portfolio-3d.tsx",
+    title: "LifeLens AI",
+    filename: "lifelens-ai.jsx",
     description:
-      "An immersive portfolio with Three.js, smooth GSAP animations, and interactive 3D elements that push web experiences forward.",
-    tech: ["React", "Three.js", "GSAP"],
-    live: "#",
-    github: "#",
+      "An intelligent full-stack wellness tracker with AI-driven habit recommendations, daily journaling, sleep monitoring, productivity analytics, and Gemini-powered insights with real-time charts and report exports.",
+    tech: ["React", "Express", "Gemini AI", "Recharts", "Tailwind"],
+    live: "https://lifelensai-iota.vercel.app/",
+    github: "https://github.com/sourav4004/lifelens-ai",
+    poster: "/projects/lifelens-ai-poster.png",
     status: "deployed",
   },
   {
-    title: "Luxury Brand Landing Page",
-    filename: "brand-landing.jsx",
+    title: "FormSathi",
+    filename: "form-sathi.jsx",
     description:
-      "A high-end landing page with cinematic scroll interactions, refined motion design, and conversion-focused UX patterns.",
-    tech: ["React", "Framer Motion", "Tailwind"],
-    live: "#",
-    github: "#",
+      "An AI-powered assistant for government competitive exam preparation — intelligent form-filling guidance, error-prevention checks, and historical cutoff trend analytics in one place.",
+    tech: ["React", "Vite", "Tailwind", "Node.js", "AI"],
+    live: "https://form-sathi-mu.vercel.app/",
+    github: "https://github.com/sourav4004/formSathi",
+    poster: "/projects/formsathi-poster.png",
     status: "deployed",
-  },
-  {
-    title: "Interactive Product Showcase",
-    filename: "product-showcase.tsx",
-    description:
-      "Premium product presentation with scroll-driven animations, micro-interactions, and immersive visual storytelling.",
-    tech: ["React", "Motion", "UI Systems"],
-    live: "#",
-    github: "#",
-    status: "in-progress",
   },
 ];
+
+function GitHubIcon({ className = "h-4 w-4" }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-1.005-.525-1.65-.18-1.65.105 0 .705.405 1.305 1.005 1.665.99.825 1.305 2.205.945 3.375-.27.855-.96 1.395-1.77 1.395-.42 0-.84-.135-1.14-.375-2.295 1.605-4.74 2.25-4.74 9.6 0 2.115.765 3.855 2.025 5.205-.195.495-.885 2.475.195 5.145 0 0 1.65.525 5.4-1.995 1.56.435 3.225.66 4.875.66 1.65 0 3.315-.225 4.875-.66 3.75 2.535 5.4 1.995 5.4 1.995 1.08-2.67.39-4.65.195-5.145 1.26-1.35 2.025-3.09 2.025-5.205 0-7.365-2.46-8.985-4.755-10.395-.3-.225-.72-.975-.015-2.01 1.395-2.205 1.395-5.025 0-7.035-.675-.195-1.395-.3-2.145-.3z" />
+    </svg>
+  );
+}
+
+function ExternalLinkIcon({ className = "h-4 w-4" }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+    </svg>
+  );
+}
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -60,7 +68,7 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {projects.map((project, i) => (
             <motion.article
               key={project.title}
@@ -91,25 +99,11 @@ export default function Projects() {
 
               {/* Preview area */}
               <div className="relative h-44 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-emerald-600/20 via-[#0e0e16] to-violet-600/15 transition duration-500 group-hover:scale-105" />
-                <div className="absolute inset-0 p-4 font-mono text-[10px] leading-relaxed text-zinc-600 opacity-60">
-                  <p>
-                    <span className="text-violet-400/60">import</span> React
-                  </p>
-                  <p>
-                    <span className="text-violet-400/60">export</span>{" "}
-                    <span className="text-cyan-400/60">default</span>{" "}
-                    {project.title.replace(/\s/g, "")}
-                  </p>
-                  <p className="mt-2 text-emerald-400/40">{"// ..."}</p>
-                </div>
-
-                {/* Hover overlay */}
-                <div className="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 backdrop-blur-sm transition duration-300 group-hover:opacity-100">
-                  <span className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 font-mono text-sm text-emerald-400">
-                    git view --details
-                  </span>
-                </div>
+                <img
+                  src={project.poster}
+                  alt={`${project.title} preview`}
+                  className="h-full w-full object-cover"
+                />
               </div>
 
               {/* Content */}
@@ -121,15 +115,29 @@ export default function Projects() {
                   {project.description}
                 </p>
 
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {project.tech.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-md border border-white/5 bg-white/[0.03] px-2 py-1 font-mono text-[11px] text-zinc-400"
-                    >
-                      {t}
-                    </span>
-                  ))}
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="group/btn relative inline-flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-lg bg-gradient-to-r from-emerald-500 to-cyan-500 px-4 py-2.5 font-mono text-xs font-medium text-black shadow-[0_0_24px_rgba(52,211,153,0.25)] transition duration-300 hover:shadow-[0_0_32px_rgba(52,211,153,0.45)] sm:flex-none sm:min-w-[130px]"
+                  >
+                    <span className="absolute inset-0 bg-white/20 opacity-0 transition group-hover/btn:opacity-100" />
+                    <ExternalLinkIcon className="relative h-3.5 w-3.5" />
+                    <span className="relative">Live Demo</span>
+                  </a>
+
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="group/btn inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2.5 font-mono text-xs text-zinc-300 backdrop-blur-sm transition duration-300 hover:border-emerald-500/35 hover:bg-emerald-500/[0.08] hover:text-emerald-400 hover:shadow-[0_0_20px_rgba(52,211,153,0.12)] sm:flex-none sm:min-w-[130px]"
+                  >
+                    <GitHubIcon className="h-3.5 w-3.5 transition group-hover/btn:scale-110" />
+                    GitHub
+                  </a>
                 </div>
               </div>
             </motion.article>

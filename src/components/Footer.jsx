@@ -1,9 +1,12 @@
 import { motion } from "framer-motion";
 
 const socials = [
-  { name: "GitHub", href: "https://github.com/yourusername", icon: "⌥" },
-  { name: "LinkedIn", href: "https://linkedin.com/in/yourusername", icon: "in" },
-  { name: "Twitter", href: "https://twitter.com/yourusername", icon: "@" },
+  { name: "GitHub", href: "https://github.com/sourav4004", icon: "⌥" },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/sourav-singh-92852a363?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    icon: "in",
+  },
 ];
 
 export default function Footer() {
