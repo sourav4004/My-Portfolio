@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import ParallaxSection from "./ParallaxSection";
+import ContactForm from "./ContactForm";
 import TerminalWindow from "./TerminalWindow";
 
 const contactPoints = [
@@ -12,10 +12,10 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative flex min-h-screen items-center px-6 py-24 md:px-16"
+      className="relative flex min-h-screen items-center px-4 py-24 sm:px-6 md:px-16"
     >
-      <ParallaxSection>
-        <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2">
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
           {/* Left */}
           <div>
             <motion.p
@@ -96,65 +96,9 @@ export default function Contact() {
             </motion.div>
           </div>
 
-          {/* Right — Form */}
-          <motion.form
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="terminal-window overflow-hidden"
-          >
-            <div className="terminal-header px-4 py-3">
-              <span className="font-mono text-xs text-zinc-500">
-                send_message.js
-              </span>
-            </div>
-
-            <div className="space-y-5 p-6 md:p-8">
-              <div>
-                <label className="mb-2 block font-mono text-xs text-emerald-400">
-                  const name =
-                </label>
-                <input
-                  type="text"
-                  placeholder='"Your Name"'
-                  className="w-full rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3.5 font-mono text-sm outline-none placeholder:text-zinc-600 focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20"
-                />
-              </div>
-
-              <div>
-                <label className="mb-2 block font-mono text-xs text-emerald-400">
-                  const email =
-                </label>
-                <input
-                  type="email"
-                  placeholder='"you@email.com"'
-                  className="w-full rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3.5 font-mono text-sm outline-none placeholder:text-zinc-600 focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20"
-                />
-              </div>
-
-              <div>
-                <label className="mb-2 block font-mono text-xs text-emerald-400">
-                  const message =
-                </label>
-                <textarea
-                  rows="5"
-                  placeholder={`"Tell me about your project..."`}
-                  className="w-full resize-none rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3.5 font-mono text-sm outline-none placeholder:text-zinc-600 focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="group flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 py-4 font-mono text-sm font-medium text-black shadow-[0_0_30px_rgba(52,211,153,0.2)] transition hover:bg-emerald-400 hover:shadow-[0_0_40px_rgba(52,211,153,0.35)]"
-              >
-                <span>await sendMessage()</span>
-                <span className="transition group-hover:translate-x-1">→</span>
-              </button>
-            </div>
-          </motion.form>
+          <ContactForm />
         </div>
-      </ParallaxSection>
+      </div>
     </section>
   );
 }

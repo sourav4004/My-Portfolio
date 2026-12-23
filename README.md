@@ -1,3 +1,11 @@
+# Portfolio contact form
+
+The React form sends submissions to [FormSubmit](https://formsubmit.co/documentation) over HTTPS. Gmail replies go to the email address the visitor supplied. FormSubmit processes submissions and retains them for 30 days.
+
+The default build uses the public form ID in `src/sendContact.js`. No hosting credentials are required. Forks should set `VITE_FORMSUBMIT_ID` to their own public FormSubmit ID before publishing. An empty value disables sending. Vite includes this value in the browser bundle, so never use a password, private API key or activation link.
+
+After changing the destination or domain, rebuild and submit a test from the deployed site. If FormSubmit requests activation, confirm the new origin from the destination mailbox. Verify the inbox and reply address before relying on delivery.
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
