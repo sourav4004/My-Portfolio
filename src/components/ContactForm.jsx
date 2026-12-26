@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { BriefcaseBusiness, CodeXml, UsersRound, MessageCircle, Send, LoaderCircle } from "lucide-react";
 import { contactEnabled, sendContact } from "../sendContact";
 
 const topics = {
@@ -8,17 +9,23 @@ const topics = {
   "General question": "What would you like to know?",
 };
 
-const control = "block min-h-12 w-full min-w-0 scroll-mt-28 rounded-lg border border-zinc-600 bg-[#181821] px-3 py-3 text-base text-zinc-100 placeholder:text-zinc-400 hover:border-zinc-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400 aria-invalid:border-rose-400";
-const label = "mb-2 block font-mono text-sm text-emerald-300";
+const options = [
+  ["Job or internship", "Hiring", BriefcaseBusiness],
+  ["Freelance project", "Freelance", CodeXml],
+  ["Collaboration", "Collaboration", UsersRound],
+  ["General question", "Other", MessageCircle],
+];
 
 export default function ContactForm() {
   const [topic, setTopic] = useState("");
+  const [length, setLength] = useState(0);
   const [status, setStatus] = useState("idle");
   const [errors, setErrors] = useState({});
   const sending = status === "sending";
 
   function edit(event) {
     const key = event.target.name;
+    if (key === "message") setLength(event.target.value.length);
     if (errors[key]) setErrors({ ...errors, [key]: null });
     if (!sending) setStatus("idle");
   }
@@ -29,11 +36,11 @@ export default function ContactForm() {
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form));
     const issues = {};
+    if (!topic) issues.topic = "Choose a topic.";
     if (!data.name.trim()) issues.name = "Enter your name.";
     if (!data.email || !form.elements.email.validity.valid) {
       issues.email = "Enter a valid email address.";
     }
-    if (!topic) issues.topic = "Choose a topic.";
     if (data.profile && (!form.elements.profile.validity.valid || !/^https?:\/\//i.test(data.profile))) {
       issues.profile = "Include the full link starting with https:// or http://.";
     }
@@ -41,7 +48,8 @@ export default function ContactForm() {
     setErrors(issues);
     const first = Object.keys(issues)[0];
     if (first) {
-      form.elements[first].focus();
+      const invalid = form.elements[first];
+      (first === "topic" ? invalid[0] : invalid).focus();
       return;
     }
 
@@ -51,6 +59,7 @@ export default function ContactForm() {
       if (result === "sent") {
         form.reset();
         setTopic("");
+        setLength(0);
       }
       setStatus(result);
     } catch {
@@ -62,7 +71,7 @@ export default function ContactForm() {
     return {
       id: `contact-${name}`,
       name,
-      className: control,
+      className: "contact-input",
       required: true,
       "aria-invalid": Boolean(errors[name]),
       "aria-describedby": errors[name] ? `${name}-error` : undefined,
@@ -80,75 +89,65 @@ export default function ContactForm() {
   return (
     <form
       id="contact-form"
-      className="terminal-window min-w-0 scroll-mt-28 overflow-hidden rounded-2xl [color-scheme:dark]"
+      className="message-panel"
       aria-label="Contact Sourav"
       method="post"
       noValidate
       onSubmit={submit}
       onChange={edit}
     >
-      <div className="terminal-header flex items-center gap-3 px-5 py-4">
-        <span aria-hidden="true" className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-red-400" />
-          <span className="size-2.5 rounded-full bg-amber-300" />
-          <span className="size-2.5 rounded-full bg-emerald-400" />
-        </span>
-        <span className="font-mono text-xs text-zinc-300">send_message.js</span>
-      </div>
-
-      <div className="p-5 sm:p-7">
-        <fieldset disabled={sending || !contactEnabled} className="grid min-w-0 gap-x-4 gap-y-5 sm:grid-cols-2">
-          <div className="min-w-0">
-            <label className={label} htmlFor="contact-name">Your name</label>
+      <div>
+        <fieldset disabled={sending || !contactEnabled} className="message-fields">
+          <fieldset className="field-wide">
+            <legend>What’s this about?</legend>
+            <div className="topic-options">
+              {options.map(option => {
+                const [value, title, Icon] = option;
+                return (
+                  <label key={value}>
+                    <input type="radio" name="topic" value={value} checked={topic === value} required
+                      onChange={() => setTopic(value)}
+                      aria-invalid={Boolean(errors.topic)} aria-describedby={errors.topic ? "topic-error" : undefined} />
+                    <Icon size={17} aria-hidden="true" />{title}
+                  </label>
+                );
+              })}
+            </div>
+            {hint("topic")}
+          </fieldset>
+          <div>
+            <label htmlFor="contact-name">Your name</label>
             <input {...field("name")} autoComplete="name" maxLength={100} placeholder="Alex Morgan" />
             {hint("name")}
           </div>
-          <div className="min-w-0">
-            <label className={label} htmlFor="contact-email">Email address</label>
+          <div>
+            <label htmlFor="contact-email">Email address</label>
             <input {...field("email")} type="email" autoComplete="email" spellCheck={false}
               maxLength={254} placeholder="alex@example.com" />
             {hint("email")}
           </div>
-          <div className="min-w-0">
-            <label className={label} htmlFor="contact-topic">Topic</label>
-            <select {...field("topic")} value={topic} onChange={e => setTopic(e.target.value)}>
-              <option disabled value="">Choose a topic</option>
-              {Object.keys(topics).map(item => <option key={item}>{item}</option>)}
-            </select>
-            {hint("topic")}
-          </div>
-          <div className="min-w-0">
-            <label className={label} htmlFor="contact-company">
-              Company <span className="text-xs text-zinc-400">(optional)</span>
-            </label>
-            <input id="contact-company" name="company" className={control} autoComplete="organization"
+          <div>
+            <label htmlFor="contact-company">Company <small>(optional)</small></label>
+            <input id="contact-company" name="company" className="contact-input" autoComplete="organization"
               maxLength={120} placeholder="Company or team" />
           </div>
-          <div className="min-w-0 sm:col-span-2">
-            <label className={label} htmlFor="contact-profile">
-              LinkedIn or website <span className="text-xs text-zinc-400">(optional)</span>
-            </label>
+          <div>
+            <label htmlFor="contact-profile">LinkedIn or website <small>(optional)</small></label>
             <input {...field("profile")} required={false} type="url" autoComplete="url"
-              spellCheck={false} maxLength={1000} placeholder="https://www.linkedin.com/in/alex" />
+              spellCheck={false} maxLength={1000} placeholder="https://example.com" />
             {hint("profile")}
           </div>
-          <div className="min-w-0 sm:col-span-2">
-            <label className={label} htmlFor="contact-message">Message</label>
+          <div className="field-wide">
+            <label htmlFor="contact-message">Message <small className="message-length">{length} / 4000</small></label>
             <textarea {...field("message")} rows={4} maxLength={4000}
               placeholder={topics[topic] ?? "Tell me what you have in mind…"} />
             {hint("message")}
           </div>
           <input className="hidden" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-          <button type="submit" className="flex min-h-13 cursor-pointer items-center justify-center gap-2 rounded-lg bg-emerald-400 px-4 py-3 font-semibold text-zinc-950 transition-colors hover:bg-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300 active:bg-emerald-500 disabled:cursor-wait disabled:opacity-70 sm:col-span-2">
+          <button type="submit" className="action primary-action field-wide" disabled={sending || !contactEnabled}>
             {sending ? "Sending…" : "Send message"}
-            {sending ? (
-              <span aria-hidden="true" className="size-4 rounded-full border-2 border-black border-t-transparent motion-safe:animate-spin" />
-            ) : (
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
-                <path d="M21 3 3 10l8 3 3 8 7-18ZM11 13 21 3" />
-              </svg>
-            )}
+            {sending ? <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" size={18} />
+              : <Send aria-hidden="true" size={18} />}
           </button>
         </fieldset>
         <p role="status" className="mt-3 text-center text-sm text-emerald-300 empty:mt-0">

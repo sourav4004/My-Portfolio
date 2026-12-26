@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { Pause, Play, CodeXml } from "lucide-react";
 
 const techStack = [
   "React",
@@ -18,25 +19,22 @@ const techStack = [
 ];
 
 export default function TechMarquee() {
-  const items = [...techStack, ...techStack];
-
+  const [paused, setPaused] = useState(false);
   return (
-    <div className="relative overflow-hidden border-y border-white/[0.06] bg-white/[0.02] py-5">
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-[#080810] to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-[#080810] to-transparent" />
-
-      <div className="flex animate-marquee whitespace-nowrap">
-        {items.map((tech, i) => (
-          <span
-            key={`${tech}-${i}`}
-            className="mx-6 inline-flex items-center gap-2 font-mono text-sm text-zinc-400"
-          >
-            <span className="text-emerald-400/60">&lt;/&gt;</span>
-            {tech}
-            <span className="text-zinc-700">·</span>
-          </span>
-        ))}
+    <div className="tech-banner" role="group" aria-label="Technologies">
+      <div className="tech-window">
+        <div className="animate-marquee" data-paused={paused}>
+          {[0,1].map(copy => (
+            <ul key={copy} aria-hidden={copy === 1}>
+              {techStack.map(name => <li key={name}><CodeXml size={17} aria-hidden="true" />{name}</li>)}
+            </ul>
+          ))}
+        </div>
       </div>
+      <button className="round-control" type="button" onClick={() => setPaused(!paused)}
+        aria-label={paused ? "Play technologies" : "Pause technologies"}>
+        {paused ? <Play size={16}/> : <Pause size={16}/>}
+      </button>
     </div>
   );
 }

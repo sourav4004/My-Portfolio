@@ -1,3 +1,15 @@
+# Interactive portfolio introduction
+
+The technology strip scrolls in one row and includes a pause button. The project gallery uses native horizontal scroll snapping with mouse, wheel, touch and keyboard controls. ForgeFlow has an animated circuit illustration and a link to its source. Projects with a public demo can also provide a `live` URL. Contact topics use the original FormSubmit values so existing email subjects remain consistent.
+
+The navigation tracks the visible section. The project cards open a native dialog with project details and arrow key navigation. The hero loads the React Three Fiber scene separately. The silent greeting starts once the character is visible. The captions show “Namaste 🙏” followed by “I am Sourav Singh” during a Namaste bow. The character then types continuously until a visitor hovers over him. He pauses, makes eye contact, smiles and waves once. His hands rest until the pointer leaves, then he resumes typing. The animation pauses offscreen. Reduced motion uses smaller finger and wrist movements.
+
+The [CC0 streetwear figure](https://mint.gg/free-3d-models/man-in-streetwear) has local face geometry and baked shading. `readingPose.js` seats the mesh and rigs the torso, neck and jaw. `smile.js` builds a relative smile morph with matching surface normals once when the mesh loads. Its facial landmarks are specific to this figure. `animation.js` and `expression.js` synchronize the bow, cheek lift, mouth movement, gaze and eyelids. `facialShading.js` handles the skin, eyes and lips. The speech bubble is positioned relative to the hero canvas.
+
+The character and `public/hand.glb` load together. `Arms.jsx` mirrors the rigged hand and `handPose.js` coordinates the wrists, fingers and palm contact during the bow. The hand uses millimetres. Its skeleton contains a wrist, three joints for each finger from index to little finger, two thumb joints and a forearm bone. The Press morph shapes the palm and fingertips at contact.
+
+`sleeve.js` positions the elbow from the moving shoulder and wrist using fixed arm lengths. One mesh runs from shoulder to cuff. `typing.js` interleaves two repeating patterns and shares keystroke timing with `Laptop.jsx` so the keys depress with the fingertips. Run `node --test tests/*.test.js` to check focus, timing, arm lengths, palm contact and typing.
+
 # Portfolio contact form
 
 The React form sends submissions to [FormSubmit](https://formsubmit.co/documentation) over HTTPS. Gmail replies go to the email address the visitor supplied. FormSubmit processes submissions and retains them for 30 days.
